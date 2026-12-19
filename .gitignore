@@ -1,0 +1,23 @@
+# Cr. Vanterion
+ddos
+ddos.exe
+ddos-*
+dist/
+proxy.txt
+*_open.txt
+thai_working_proxies.txt
+*.bak
+*.tmp
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv/
+tools/__pycache__/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+.env
+secrets/
