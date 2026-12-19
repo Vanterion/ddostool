@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ====================================
-echo  ddostool installer (Windows — Go only)
+echo  ddostool installer (Windows)
 echo ====================================
 echo.
 
@@ -12,9 +12,9 @@ where go >nul 2>nul
 if errorlevel 1 (
     echo [*] Installing Go via winget...
     winget install --id GoLang.Go -e --accept-source-agreements --accept-package-agreements
+    if errorlevel 1 ( echo [!] Go install failed & pause & exit /b 1 )
     set "PATH=%PATH%;C:\Program Files\Go\bin"
 )
-if errorlevel 1 ( echo [!] install failed & pause & exit /b 1 )
 
 echo [*] go mod tidy...
 go mod tidy
@@ -24,11 +24,16 @@ echo [*] building ddos.exe...
 go build -trimpath -ldflags "-s -w" -o ddos.exe ./cmd/ddos
 if errorlevel 1 ( echo [!] build failed & pause & exit /b 1 )
 
+if exist requirements.txt (
+    where python >nul 2>nul
+    if not errorlevel 1 (
+        echo [*] installing requirements.txt...
+        python -m pip install --upgrade pip >nul 2>nul
+        python -m pip install -r requirements.txt
+    )
+)
+
 echo.
-echo [+] Install complete
-echo     run.bat                                    menu
-echo     run.bat nuke 1.2.3.4 80 --mode final
+echo [+] Install complete — launching menu...
 echo.
-echo  [!] raw/amp need Linux — use WSL or Linux VM
-echo.
-pause
+call run.bat
