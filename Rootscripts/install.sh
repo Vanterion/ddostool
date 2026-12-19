@@ -15,8 +15,5 @@ fi
 
 go mod tidy
 go build -trimpath -ldflags "-s -w" -o ddos ./cmd/ddos
-echo "[+] Install complete"
-echo "    ./run.sh"
-echo "    sudo ./run.sh nuke 1.2.3.4 80 --mode final"
-echo ""
-echo "[!] super/ultra need kernel tuning: sudo bash sysctl-ultra.sh"
+echo "[+] Install complete — launching menu..."
+exec ./run.sh
