@@ -29,4 +29,4 @@ proxy harvest, CF origin discovery, nuke ALL-IN-ONE.
 
 `run.bat` / `./run.sh` → เลือกระดับความรุนแรง (save/mid/high/final/super/ultra) → เลือกโหมด → ระบุเป้าหมาย → ยืนยัน (N/y) → เริ่มการโจมตี → ทำซ้ำ (loop)
 
-## CLI (อินเทอร์เฟซบรรทัดคำสั่ง)
+## CLI 
