@@ -9,8 +9,9 @@ services:
     cap_add:
       - NET_RAW
       - NET_ADMIN
+    # network_mode: host   # uncomment on Linux host for raw spoof
     stdin_open: true
     tty: true
     volumes:
-      - ../proxy.txt:/app/proxy.txt
+      - ../out:/app/out
     command: ["main"]
