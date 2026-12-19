@@ -13,7 +13,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-tools/__pycache__/
 .vscode/
 .idea/
 *.swp
@@ -21,3 +20,4 @@ tools/__pycache__/
 Thumbs.db
 .env
 secrets/
+out/
