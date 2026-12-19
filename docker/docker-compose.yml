@@ -1,0 +1,16 @@
+# Cr. Vanterion
+services:
+  ddostool:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ddostool:latest
+    container_name: ddostool
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    stdin_open: true
+    tty: true
+    volumes:
+      - ../proxy.txt:/app/proxy.txt
+    command: ["main"]
