@@ -1,0 +1,3 @@
+# Cr. Vanterion
+# ddostool v1.0 — Go-only build.
+# No Python dependencies required.
